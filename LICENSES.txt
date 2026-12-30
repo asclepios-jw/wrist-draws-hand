@@ -1,10 +1,10 @@
 손목이 그리는 손 - 가져다 쓴 것과 이용 조건
 
-1. 근전도와 손 움직임 자료, 학습된 모델이 낸 답 (data.js)
+1. 근전도와 손 움직임 자료, 학습된 모델이 낸 답 (data.js, more.js)
    emg2pose. Sasha Salter 외, Meta, 2024. https://github.com/facebookresearch/emg2pose , https://arxiv.org/abs/2412.02725
    CC BY-NC-SA 4.0. https://creativecommons.org/licenses/by-nc-sa/4.0/
    고친 것: 빼 둔 한 사람의 기록에서 5초짜리 다섯 조각을 골라, 근전도의 크기와 손의 21개 점만 남겼다. 전극을 끄거나 잡음을 넣어 모델을 다시 돌린 답을 함께 담았다.
-   data.js도 같은 조건(CC BY-NC-SA 4.0)으로 나눈다. 영리 목적으로 쓸 수 없다.
+   data.js와 more.js도 같은 조건(CC BY-NC-SA 4.0)으로 나눈다. 영리 목적으로 쓸 수 없다.
 2. 표준 손 모형: UmeTrack (Meta), CC BY-NC 4.0. 모형 파일은 담지 않고 그것으로 셈한 점만 담았다. https://github.com/facebookresearch/UmeTrack
 3. 화면 글꼴 (SIL Open Font License 1.1)
    fonts/Body-*.woff2: IBM Corp.의 한글 글꼴에서 쓰는 글자만 남기고 이름을 바꾼 것
