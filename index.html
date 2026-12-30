@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>손목이 그리는 손</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>손목이 그리는 손</h1><p id="say" aria-live="polite"></p></header>
+<main>
+  <section id="show"><canvas id="hand" tabindex="0" role="img" aria-label="실제 손과 모델이 그린 손. 끌거나 화살표로 돌려 본다"></canvas><p id="key"><span><i class="t"></i>실제 손</span><span><i class="m"></i>근전도로 그린 손</span></p><div id="clips" role="group" aria-label="동작"></div></section>
+  <section id="band"><h2>전극을 망가뜨려 보십시오</h2><div id="mode" role="group" aria-label="어떻게 망가뜨릴까"></div><canvas id="ring" role="img" aria-label="손목 밴드의 전극 열여섯 개"></canvas><div id="el" role="group" aria-label="전극 고르기"></div><p id="tell"></p></section>
+</main>
+<section id="sig"><h2 id="sh"></h2><canvas id="emg" role="img" aria-labelledby="sh"></canvas><canvas id="err" role="img" aria-label="시간에 따른 관절 각도의 오차"></canvas></section>
+<section id="sum"><div><h2>꺼진 전극보다 시끄러운 전극이 해롭습니다</h2><div id="bars"></div><p>빼 둔 한 사람의 기록 30개를 5초씩 375조각으로 나누어, 손가락 관절 20개의 각도가 얼마나 틀리는지 쟀습니다. 점선은 근전도를 전혀 보지 않고 늘 평균 자세만 답했을 때(18.5°)입니다. 여기에 닿으면 밴드가 쓸모없다는 뜻입니다.</p></div><div><h2>엄지는 맞히지 못했습니다</h2><div id="fing"></div><p>모델은 엄지에서 평균 자세만 답하는 것보다 낫지 않았습니다. 다른 네 손가락은 5~8° 나았습니다. 엄지를 움직이는 근육의 일부가 손목이 아니라 손바닥에 있는 탓일 수 있으나, 확인하지는 않았습니다.</p></div></section>
+<section id="map"><h2>전극마다 어느 손가락이 흔들리나</h2><canvas id="heat" role="img" aria-label="전극 하나를 껐을 때 손가락마다 늘어난 오차"></canvas><p>전극 하나를 껐을 때 손가락마다 늘어난 오차입니다. 4번과 5번을 끄면 중지와 약지가 가장 많이 흔들립니다. 전극 번호는 자료에 적힌 차례이고, 손목의 어느 쪽인지는 확인하지 못했습니다.</p></section>
+<footer><h2>무엇을 어떻게 했나요</h2><ul><li>Meta가 공개한 emg2pose의 자료와 학습된 모델(vemg2pose)을 그대로 썼습니다. 새로 가르치지 않았습니다.</li><li>시험한 사람은 모델이 배울 때 보지 않은 사람입니다. 다만 모델을 고를 때 쓰인 묶음에 들어 있어, 전혀 새로운 사람보다 조금 좋게 나왔을 수 있습니다. 한 사람뿐이라 다른 사람에게도 같다고 할 수 없습니다.</li><li>배운 동작 종류에서는 12.4°, 배우지 않은 종류에서는 17.1° 틀렸습니다.</li><li>고장은 셈으로 흉내 냈습니다. 끄기는 신호를 0으로, 잡음은 모든 빠르기가 고르게 섞인 소리를 그 전극의 원래 크기 몇 배로 더한 것입니다. 실제로 전극이 떨어지면 다른 모양의 신호가 생깁니다.</li><li>밴드를 한 칸 돌려 차도 13.7°로 거의 같습니다. 모델이 배울 때 한 칸씩 돌린 것도 함께 배웠기 때문입니다. 네 칸을 돌리면 21.2°로 무너집니다.</li><li>보기 다섯은 동작 종류마다 오차가 가운데쯤인 5초를 골랐습니다. 손의 크기는 모두에게 같은 표준 손입니다.</li></ul>
+  <p>자료와 모델: Salter 외, <a href="https://github.com/facebookresearch/emg2pose">emg2pose</a> (Meta, 2024), 손 모형 UmeTrack. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko">CC BY-NC-SA 4.0</a>. 이 페이지의 자료(data.js)도 같은 조건을 따르며, 영리 목적으로 쓸 수 없습니다.</p></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
